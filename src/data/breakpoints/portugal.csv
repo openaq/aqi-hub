@@ -1,0 +1,26 @@
+ISO,variant,category,hex,category_lower,category_upper,pollutant,units,averaging_period,concentration_lower,concentration_upper
+PT,,Very Good,#a9d08e,1,,PM2.5,ug/m3,24,0,10
+PT,,Very Good,#a9d08e,1,,PM10,ug/m3,24,0,20
+PT,,Very Good,#a9d08e,1,,NO2,ug/m3,1,0,40
+PT,,Very Good,#a9d08e,1,,O3,ug/m3,1,0,80
+PT,,Very Good,#a9d08e,1,,SO2,ug/m3,1,0,100
+PT,,Good,#375623,2,,PM2.5,ug/m3,24,11,20
+PT,,Good,#375623,2,,PM10,ug/m3,24,21,35
+PT,,Good,#375623,2,,NO2,ug/m3,1,41,100
+PT,,Good,#375623,2,,O3,ug/m3,1,81,100
+PT,,Good,#375623,2,,SO2,ug/m3,1,101,200
+PT,,Medium,#ffff00,3,,PM2.5,ug/m3,24,21,25
+PT,,Medium,#ffff00,3,,PM10,ug/m3,24,36,50
+PT,,Medium,#ffff00,3,,NO2,ug/m3,1,101,200
+PT,,Medium,#ffff00,3,,O3,ug/m3,1,101,180
+PT,,Medium,#ffff00,3,,SO2,ug/m3,1,201,350
+PT,,Poor,#ed7d31,4,,PM2.5,ug/m3,24,26,50
+PT,,Poor,#ed7d31,4,,PM10,ug/m3,24,51,100
+PT,,Poor,#ed7d31,4,,NO2,ug/m3,1,201,400
+PT,,Poor,#ed7d31,4,,O3,ug/m3,1,181,240
+PT,,Poor,#ed7d31,4,,SO2,ug/m3,1,351,500
+PT,,Bad,#ff0000,5,,PM2.5,ug/m3,24,51,800
+PT,,Bad,#ff0000,5,,PM10,ug/m3,24,101,1200
+PT,,Bad,#ff0000,5,,NO2,ug/m3,1,401,1000
+PT,,Bad,#ff0000,5,,O3,ug/m3,1,241,600
+PT,,Bad,#ff0000,5,,SO2,ug/m3,1,501,1250

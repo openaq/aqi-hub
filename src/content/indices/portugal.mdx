@@ -1,0 +1,77 @@
+---
+name: Portugal
+indexName: Índice de Qualidade do Ar
+indexAcronym: IQAr
+---
+
+import Admonition from "@components/Admonition.astro";
+import ColorScale from "@components/ColorScale.astro";
+import BreakpointsTable from "@components/BreakpointsTable.astro";
+
+## Background
+
+Portugal's Índice de Qualidade do Ar (IQAr) is the national air quality index published by the Portuguese Environment Agency (Agência Portuguesa do Ambiente, APA) through its QualAr platform [^1]. It is a daily index: for each monitoring station, the measured concentrations of several pollutants are classified and the worst classification of the day is reported to the public as a single color-coded category.
+
+The index is intended to help citizens, especially the most sensitive groups, adapt their behavior to protect their health [^2].
+
+At the start of 2019 the calculation method was revised. Several concentration classes became more restrictive in order to align the national reference values with the World Health Organization (WHO) recommendations, PM<sub>2.5</sub> was added and carbon monoxide (CO) was removed from the index [^2].
+
+## Color scale
+
+The IQAr uses five categories, from _Muito Bom_ (Very Good) to _Mau_ (Bad):
+
+<ColorScale index="portugal" value={false} />
+
+_Note_: Adapted from "Como calcular o IQAr de uma Estação" (n.d.), [https://www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf](https://www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf) [^2]. Accessed 17 Dec. 2026.
+
+| Category (Portuguese) | Category (English) |
+| --- | --- |
+| Muito Bom | Very Good |
+| Bom | Good |
+| Médio | Medium |
+| Fraco | Poor |
+| Mau | Bad |
+
+## Methods
+
+The index is calculated from five pollutants. Each pollutant uses its own daily statistic:
+
+- Sulfur dioxide (SO<sub>2</sub>), nitrogen dioxide (NO<sub>2</sub>) and ozone (O<sub>3</sub>): the maximum hourly concentration of the day.
+- PM<sub>10</sub> and PM<sub>2.5</sub>: the daily (24-hour) mean concentration.
+
+All concentrations are expressed in micrograms per cubic meter (µg/m³). Each pollutant's statistic is compared with the concentration classes in the table below to obtain a category for that pollutant:
+
+<BreakpointsTable index="portugal" />
+
+_Note_: Adapted from "Como calcular o IQAr de uma Estação" (n.d.), [https://www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf](https://www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf) [^2]. Accessed 17 Dec. 2026.
+
+The overall index for the station and day is the worst (highest) category among the pollutants measured:
+
+<div class="latex-container">
+$$
+{IQAr} = {Max}({I}_{PM_{2.5}},{I}_{PM_{10}},{I}_{NO_{2}},{I}_{O_{3}},{I}_{SO_{2}})
+$$
+</div>
+
+The pollutant with the worst category determines both the color and the classification of the day.
+
+<Admonition type="note">
+  The IQAr is categorical. Concentrations are assigned directly to one of
+  the five classes; no linear interpolation is used and the index has no
+  numeric value of its own.
+</Admonition>
+
+<Admonition type="note">
+  Before 2019 the index used CO (8-hour maximum) instead of
+  PM<sub>2.5</sub>, and less restrictive concentration classes for
+  PM<sub>10</sub>, NO<sub>2</sub>, O<sub>3</sub> and SO<sub>2</sub>.
+</Admonition>
+
+## References
+
+"Como calcular o IQAr de uma Estação." Direção Regional do Ambiente e Alterações Climáticas, Região Autónoma da Madeira, [www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf](https://www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf).
+
+"Método de cálculo dos índices." Agência Portuguesa do Ambiente, [qualar.apambiente.pt/node/metodo-calculo-indices](https://qualar.apambiente.pt/node/metodo-calculo-indices).
+
+[^1]: "Método de cálculo dos índices." Agência Portuguesa do Ambiente, [qualar.apambiente.pt/node/metodo-calculo-indices](https://qualar.apambiente.pt/node/metodo-calculo-indices).
+[^2]: "Como calcular o IQAr de uma Estação." Direção Regional do Ambiente e Alterações Climáticas, Região Autónoma da Madeira, [www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf](https://www.madeira.gov.pt/Portals/12/Documentos/Noticias/Como%20calcular%20o%20IQAr%20de%20uma%20Esta%C3%A7%C3%A3o_67294.pdf).
